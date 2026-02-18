@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Debug</title>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <h1>Authentication Debug</h1>
+    <div id="authStatus">Checking...</div>
+    <div id="userData"></div>
+    <br>
+    <button onclick="checkCurrentUser()">Check Current User</button>
+    <button onclick="logoutUser()">Logout</button>
+    
+    <script>
+        function checkCurrentUser() {
+            console.log('=== DEBUGGING CURRENT USER ===');
+            
+            // Check Firebase Auth
+            const user = firebase.auth().currentUser;
+            console.log('Firebase Auth currentUser:', user);
+            
+            // Check localStorage
+            const localUser = localStorage.getItem('currentUser');
+            console.log('localStorage currentUser:', localUser);
+            
+            if (user) {
+                console.log('User UID:', user.uid);
+                console.log('User Email:', user.email);
+                
+                // Get user data from Firestore
+                firebase.firestore().collection('users').doc(user.uid).get()
+                    .then((doc) => {
+                        if (doc.exists) {
+                            const userData = doc.data();
+                            console.log('Firestore userData:', userData);
+                            
+                            document.getElementById('userData').innerHTML = `
+                                <h3>User Data:</h3>
+                                <p><strong>Name:</strong> ${userData.name}</p>
+                                <p><strong>Email:</strong> ${userData.email}</p>
+                                <p><strong>User Type:</strong> ${userData.userType}</p>
+                                <p><strong>Specialization:</strong> ${userData.specialization || 'N/A'}</p>
+                                <p><strong>License:</strong> ${userData.licenseNumber || 'N/A'}</p>
+                            `;
+                            
+                            if (userData.userType === 'doctor') {
+                                document.getElementById('authStatus').innerHTML = `
+                                    <p style="color: green;">✅ Doctor authenticated successfully!</p>
+                                    <p><a href="doctor_dashboard.html">Go to Dashboard</a></p>
+                                `;
+                            } else {
+                                document.getElementById('authStatus').innerHTML = `
+                                    <p style="color: blue;">✅ Patient authenticated successfully!</p>
+                                    <p><a href="homepre.html">Go to Homepage</a></p>
+                                `;
+                            }
+                        } else {
+                            console.error('User document not found in Firestore');
+                            document.getElementById('authStatus').innerHTML = '<p style="color: red;">❌ User data not found in database</p>';
+                        }
+                    })
+                    .catch((error) => {
+                        console.error('Error getting user data:', error);
+                        document.getElementById('authStatus').innerHTML = '<p style="color: red;">❌ Error loading user data</p>';
+                    });
+            } else {
+                document.getElementById('authStatus').innerHTML = '<p style="color: orange;">❌ No user signed in</p>';
+                document.getElementById('userData').innerHTML = '';
+            }
+        }
+        
+        // Check auth state on page load
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                document.getElementById('authStatus').innerHTML = '<p style="color: green;">✅ User signed in</p>';
+                checkCurrentUser();
+            } else {
+                document.getElementById('authStatus').innerHTML = '<p style="color: red;">❌ No user signed in</p>';
+                document.getElementById('userData').innerHTML = '';
+            }
+        });
+    </script>
+</body>
+</html>

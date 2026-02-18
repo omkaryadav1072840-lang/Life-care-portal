@@ -1,0 +1,154 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: #f9f9f9;
+}
+
+header {
+    background-color: white;
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo-section {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+}
+
+.logo-section h1 {
+    font-size: 22px;
+    font-weight: bold;
+    color: #bda46f;
+    line-height: 25px;
+}
+
+.logo-section span {
+    color: #bda46f;
+    font-size: 24px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 30px;
+    
+}
+
+.card {
+    width: 250px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 25px 10px;
+    border: 1px solid #ccc;
+}
+
+.card .icon img {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 10px;
+}
+
+.patient {
+    background: linear-gradient(to bottom, #2bb6c7 40%, white 60%);
+}
+
+.doctor {
+    background: linear-gradient(to bottom, #1ba94c 40%, white 60%);
+}
+
+.card h2 {
+    color: #f2c066;
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+.card p {
+    color: black;
+    font-weight: 600;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.patient-btn {
+    background-color: #1ba94c;
+}
+
+.doctor-btn {
+    background-color: #23b44b;
+}
+
+.center-img {
+    text-align: center;
+}
+
+.center-img img {
+    width: 320px;
+}
+
+.center-img h2 {
+    font-size: 28px;
+    color: black;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.center-img h1 {
+    font-size: 32px;
+    color: #c6a768;
+    font-weight: 800;
+}
+.emergency{
+    background-color: #f50f0f;
+    height: 220px;
+    width: 350px;
+    margin-left: 39%;
+    margin-bottom: 20px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow:  0px 3px 8px rgb(0, 0, 8);
+
+}
+.em {
+    padding: auto;
+    font-size: 32px;
+    color: #c6a768;
+    font-weight: 800;
+    font-family: 'Times New Roman', Times, serif;
+    text-shadow:  1px 1px 1px #151615;
+    margin-bottom: 0px;
+    padding-top: 0px;
+}
+.btn-doctor-btnb{
+    background-color: #23b44b;
+    border-radius: 5px;
+    border: none;
+    width: 90px;
+    height: 30px;
+    color: #ddd;
+    font-size: 16px;
+ 
+    text-align: center;
+    margin-top: 20px;
+
+} 

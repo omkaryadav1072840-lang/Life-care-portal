@@ -1,0 +1,114 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #f9f9f9;
+    overflow-x: hidden;
+}
+
+header.header {
+    background-color: #329ea8;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+    font-size: 32px;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* About Section */
+.about-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+}
+
+.about-content {
+    flex: 1 1 400px;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.about-content .btn {
+    padding: 12px 25px;
+    background-color: #329ea8;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.about-content .btn:hover {
+    transform: scale(1.1);
+    background-color: #237a80;
+}
+
+.about-image {
+    flex: 1 1 400px;
+    text-align: center;
+}
+
+.about-image img {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.05) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.extra-content {
+    display: none;
+    margin-top: 30px;
+    background-color: #e0f7f7;
+    padding: 25px;
+    border-radius: 15px;
+    animation: fadeIn 1s forwards;
+}
+
+/* Footer */
+footer.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #237a80;
+    color: #fff;
+    margin-top: 40px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.animate-title { animation: fadeIn 1s ease forwards; opacity: 0; }
+.animate-text { animation: fadeIn 1.5s ease forwards; opacity: 0; }
+.animate-btn { animation: fadeIn 2s ease forwards; opacity: 0; }
+.animate-image { animation: fadeIn 2.5s ease forwards; opacity: 0; }
+.animate-extra { opacity: 0; }

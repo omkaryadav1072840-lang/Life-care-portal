@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Dashboard Test</title>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <h1>Simple Doctor Dashboard Test</h1>
+    <div id="status">Loading...</div>
+    <div id="doctorInfo"></div>
+    
+    <button onclick="goToFullDashboard()">Go to Full Dashboard</button>
+    <button onclick="logout()">Logout</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Simple dashboard test page loaded');
+            
+            // Check if Firebase is loaded
+            if (typeof firebase === 'undefined') {
+                document.getElementById('status').innerHTML = '<p style="color: red;">❌ Firebase not loaded</p>';
+                return;
+            }
+            
+            console.log('Firebase loaded successfully');
+            
+            // Check authentication
+            firebase.auth().onAuthStateChanged((user) => {
+                console.log('Auth state:', user ? user.uid : 'No user');
+                
+                if (user) {
+                    console.log('User signed in:', user.email);
+                    document.getElementById('status').innerHTML = '<p style="color: green;">✅ User authenticated</p>';
+                    
+                    // Get user data from Firestore
+                    firebase.firestore().collection('users').doc(user.uid).get()
+                        .then((doc) => {
+                            if (doc.exists) {
+                                const userData = doc.data();
+                                console.log('User data:', userData);
+                                
+                                if (userData.userType === 'doctor') {
+                                    document.getElementById('doctorInfo').innerHTML = `
+                                        <h3>Welcome, Dr. ${userData.name}!</h3>
+                                        <p><strong>Email:</strong> ${userData.email}</p>
+                                        <p><strong>Specialization:</strong> ${userData.specialization}</p>
+                                        <p><strong>License:</strong> ${userData.licenseNumber}</p>
+                                        <p style="color: green;">✅ Doctor dashboard access confirmed</p>
+                                    `;
+                                } else {
+                                    document.getElementById('doctorInfo').innerHTML = `
+                                        <p style="color: orange;">⚠️ You are not registered as a doctor</p>
+                                        <p>User type: ${userData.userType}</p>
+                                    `;
+                                }
+                            } else {
+                                document.getElementById('doctorInfo').innerHTML = '<p style="color: red;">❌ User data not found</p>';
+                            }
+                        })
+                        .catch((error) => {
+                            console.error('Error getting user data:', error);
+                            document.getElementById('doctorInfo').innerHTML = '<p style="color: red;">❌ Error loading user data</p>';
+                        });
+                } else {
+                    document.getElementById('status').innerHTML = '<p style="color: red;">❌ Not authenticated</p>';
+                    document.getElementById('doctorInfo').innerHTML = '<p><a href="index_login_docter.html">Please login as doctor</a></p>';
+                }
+            });
+        });
+        
+        function goToFullDashboard() {
+            window.location.href = 'doctor_dashboard.html';
+        }
+    </script>
+</body>
+</html>

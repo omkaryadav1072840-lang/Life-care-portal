@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Summary</title>
+    <link rel="stylesheet" href="booking.css">
+    <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+<header>
+    <h1 class="header1">Booking Summary</h1>
+</header>
+
+<section class="summary-section">
+    <div class="doctor-card" id="summary-doctor">
+        <!-- Doctor info will be inserted here by JS -->
+    </div>
+
+    <div class="appointment-info" id="appointment-info">
+        <!-- Appointment info will be inserted here by JS -->
+    </div>
+
+    <button id="view-location">View Doctor Location</button>
+</section>
+
+<script src="booking-summary.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="docter_signup.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="login1">
+        <img src="newlogo.png" class="corner corner-left">
+
+
+        <div class="login2">
+            <div class="login3">
+                <div>
+                    <h1 class="heading1">LIFE CARE</h1>
+                    <h2 class="heading2">PORTAL</h2>
+                </div>
+                <div>
+                        <div class="circle">
+                        <img src="img/logo.png" alt="logo" class="center">
+                        <img src="img/icon01.png" class="icon1">
+                        <img src="img/icon02.png" class="icon2">
+                        <img src="img/icon3.png" class="icon3">
+                        <img src="img/icon004.png" class="icon4">
+                        <img src="img/icon05.png" class="icon5">
+                        <img src="img/icon6.png" class="icon6">
+                        <img src="img/icon7.png" class="icon7">
+                        <img src="img/icon8.png" class="icon8">
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="login4">
+                <div class="logo"><img class="logoimg" src="newlogo.png"></div>
+                <h1>Doctor Registration</h1>
+                <form class="login-form" onsubmit="event.preventDefault(); registerDoctor();">
+                    <input type="text" placeholder="Enter full name" id="fullName" name="fullName" required>
+                    <input type="text" placeholder="Choose a user name" id="username" name="username" required>
+                    <select id="gender" name="gender" required>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" placeholder="Medical License Number" id="licenseNumber" name="licenseNumber" required>
+                    <input type="text" placeholder="Specialization (e.g., Cardiology)" id="specialization" name="specialization" required>
+                    <input type="tel" placeholder="Enter phone number" id="phone" name="phone" required>
+                    <input type="email" placeholder="Enter your email" id="email" name="email" required>
+                    <input type="password" placeholder="Enter your password" id="password" name="password" required onkeyup="checkPasswordStrength()">
+                    <div id="password-strength" style="margin-top: 5px;">
+                        <div id="password-bar" style="height: 4px; background-color: #ddd; transition: all 0.3s;"></div>
+                        <small id="password-feedback" style="color: #666;"></small>
+                    </div>
+                    
+                    <div class="options-container">
+                        <label>
+                            <input type="checkbox" id="terms" required> I agree to the Terms and Conditions
+                        </label>
+                    </div>
+                    
+                    <button class="Signin" type="submit">Register</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 20px;">
+                    Already have an account? <a href="index_login_docter.html" style="color: #007bff;">Login here</a>
+                </p>
+                
+                <div class="developer-info"> Developed by-Omkar yadav</div>
+            </div>
+        </div>
+
+    </div>
+
+    
+</body>
+</html>

@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f5f7fa;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, #329ea8, #23b44b);
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lofoimg {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#doctorName {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.logout-btn {
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    background-color: white;
+    padding: 15px 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex-wrap: wrap;
+}
+
+.nav-bar button {
+    background-color: #329ea8;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.nav-bar button:hover {
+    background-color: #237b7f;
+}
+
+#searchInput {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 200px;
+    margin-left: auto;
+}
+
+/* Summary Cards */
+#summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid #329ea8;
+}
+
+.summary-card h3 {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.summary-card span {
+    font-size: 32px;
+    font-weight: bold;
+    color: #329ea8;
+}
+
+/* Patients Table */
+#patientsTable {
+    margin: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow-x: auto;
+}
+
+#patientsTable table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+#patientsTable th,
+#patientsTable td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+#patientsTable th {
+    background-color: #329ea8;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#patientsTable tr:hover {
+    background-color: #f8f9fa;
+}
+
+#patientsTable td:last-child {
+    white-space: nowrap;
+}
+
+/* Empty state */
+#patientsTable:empty::after {
+    content: "No patients found. Add your first patient using the 'Add Patient' button.";
+    display: block;
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-content input,
+.modal-content select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.modal-content button[type="submit"] {
+    background-color: #329ea8;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.modal-content button[type="submit"]:hover {
+    background-color: #237b7f;
+}
+
+/* Video Call Styles */
+.video-section {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.video-section video {
+    width: 45%;
+    max-width: 200px;
+    height: 150px;
+    background-color: #000;
+    border-radius: 8px;
+}
+
+.video-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.video-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+#startCall {
+    background-color: #28a745;
+    color: white;
+}
+
+#startCall:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+#startCall:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+#endCall {
+    background-color: #dc3545;
+    color: white;
+}
+
+#endCall:hover:not(:disabled) {
+    background-color: #c82333;
+}
+
+#endCall:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Toast Notification */
+#toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    z-index: 1001;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .nav-bar button {
+        margin-bottom: 10px;
+    }
+    
+    #searchInput {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    #summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .video-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .video-section video {
+        width: 80%;
+        max-width: none;
+    }
+}

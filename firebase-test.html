@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Authentication Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .success { border-color: #4CAF50; background-color: #f8fff8; }
+        .error { border-color: #f44336; background-color: #fff8f8; }
+        .warning { border-color: #ff9800; background-color: #fffaf0; }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            width: auto;
+            padding: 10px 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Firebase Authentication Test</h1>
+        
+        <div id="firebase-status" class="test-section">
+            <h3>1. Firebase Connection Status</h3>
+            <p id="firebase-info">Testing Firebase connection...</p>
+        </div>
+
+        <div id="auth-status" class="test-section">
+            <h3>2. Authentication Service Status</h3>
+            <p id="auth-info">Testing authentication service...</p>
+        </div>
+
+        <div id="firestore-status" class="test-section">
+            <h3>3. Firestore Connection Status</h3>
+            <p id="firestore-info">Testing Firestore connection...</p>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Test Registration</h3>
+            <input type="email" id="test-email" placeholder="test@example.com" value="test@example.com">
+            <input type="password" id="test-password" placeholder="password123" value="password123">
+            <br>
+            <button onclick="testRegistration()">Test Register User</button>
+            <button onclick="testLogin()">Test Login User</button>
+            <button onclick="clearLog()">Clear Log</button>
+        </div>
+
+        <div class="test-section">
+            <h3>5. Debug Log</h3>
+            <div id="log"></div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script>
+        // Your Firebase config
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmq8B3e39xVYlp2a3-qGOitoeNdk7Q40o",
+            authDomain: "life-care-portal.firebaseapp.com",
+            databaseURL: "https://life-care-portal-default-rtdb.firebaseio.com",
+            projectId: "life-care-portal",
+            storageBucket: "life-care-portal.firebasestorage.app",
+            messagingSenderId: "1088221192485",
+            appId: "1:1088221192485:web:ceb45c1db020336b127acc",
+            measurementId: "G-906B3KG8JP"
+        };
+
+        let auth, db;
+
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : type === 'success' ? 'green' : type === 'warning' ? 'orange' : 'black';
+            logDiv.innerHTML += `<span style="color: ${color}">[${timestamp}] ${message}</span>\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(`[${timestamp}] ${message}`);
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        function updateStatus(elementId, message, isSuccess) {
+            const element = document.getElementById(elementId);
+            const parent = element.parentElement;
+            parent.className = `test-section ${isSuccess ? 'success' : 'error'}`;
+            element.innerHTML = message;
+        }
+
+        // Test Firebase initialization
+        function testFirebaseConnection() {
+            try {
+                log('Initializing Firebase...', 'info');
+                
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                    log('✅ Firebase initialized successfully', 'success');
+                } else {
+                    log('✅ Firebase already initialized', 'success');
+                }
+
+                // Test Firebase object
+                if (typeof firebase !== 'undefined') {
+                    updateStatus('firebase-info', '✅ Firebase SDK loaded successfully', true);
+                    log('✅ Firebase SDK available', 'success');
+                } else {
+                    updateStatus('firebase-info', '❌ Firebase SDK not loaded', false);
+                    log('❌ Firebase SDK not available', 'error');
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                updateStatus('firebase-info', `❌ Firebase initialization failed: ${error.message}`, false);
+                log(`❌ Firebase init error: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // Test Authentication service
+        function testAuthService() {
+            try {
+                auth = firebase.auth();
+                if (auth) {
+                    updateStatus('auth-info', '✅ Authentication service initialized', true);
+                    log('✅ Auth service available', 'success');
+                    
+                    // Check current auth state
+                    auth.onAuthStateChanged((user) => {
+                        if (user) {
+                            log(`✅ User currently logged in: ${user.email}`, 'success');
+                        } else {
+                            log('ℹ️  No user currently logged in', 'info');
+                        }
+                    });
+                    
+                    return true;
+                } else {
+                    updateStatus('auth-info', '❌ Authentication service not available', false);
+                    log('❌ Auth service not available', 'error');
+                    return false;
+                }
+            } catch (error) {
+                updateStatus('auth-info', `❌ Auth service error: ${error.message}`, false);
+                log(`❌ Auth service error: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // Test Firestore service
+        function testFirestoreService() {
+            try {
+                db = firebase.firestore();
+                if (db) {
+                    updateStatus('firestore-info', '✅ Firestore service initialized', true);
+                    log('✅ Firestore service available', 'success');
+                    return true;
+                } else {
+                    updateStatus('firestore-info', '❌ Firestore service not available', false);
+                    log('❌ Firestore service not available', 'error');
+                    return false;
+                }
+            } catch (error) {
+                updateStatus('firestore-info', `❌ Firestore error: ${error.message}`, false);
+                log(`❌ Firestore error: ${error.message}`, 'error');
+                return false;
+            }
+        }
+
+        // Test user registration
+        function testRegistration() {
+            const email = document.getElementById('test-email').value;
+            const password = document.getElementById('test-password').value;
+
+            if (!email || !password) {
+                log('❌ Please enter email and password', 'error');
+                return;
+            }
+
+            log(`🔄 Attempting to register user: ${email}`, 'info');
+
+            auth.createUserWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    log(`✅ Registration successful! User ID: ${user.uid}`, 'success');
+                    log(`✅ User email: ${user.email}`, 'success');
+                    
+                    // Test Firestore write
+                    return db.collection('test-users').doc(user.uid).set({
+                        email: user.email,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        testRegistration: true
+                    });
+                })
+                .then(() => {
+                    log('✅ User data saved to Firestore successfully', 'success');
+                })
+                .catch((error) => {
+                    log(`❌ Registration failed: ${error.code} - ${error.message}`, 'error');
+                    
+                    // Provide specific guidance based on error
+                    if (error.code === 'auth/operation-not-allowed') {
+                        log('🔧 SOLUTION: Enable Email/Password authentication in Firebase Console', 'warning');
+                        log('🔧 Go to: Firebase Console → Authentication → Sign-in method → Email/Password → Enable', 'warning');
+                    } else if (error.code === 'auth/email-already-in-use') {
+                        log('ℹ️  This email is already registered. Try logging in instead.', 'info');
+                    }
+                });
+        }
+
+        // Test user login
+        function testLogin() {
+            const email = document.getElementById('test-email').value;
+            const password = document.getElementById('test-password').value;
+
+            if (!email || !password) {
+                log('❌ Please enter email and password', 'error');
+                return;
+            }
+
+            log(`🔄 Attempting to login user: ${email}`, 'info');
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+                    log(`✅ Login successful! User ID: ${user.uid}`, 'success');
+                    log(`✅ User email: ${user.email}`, 'success');
+                })
+                .catch((error) => {
+                    log(`❌ Login failed: ${error.code} - ${error.message}`, 'error');
+                    
+                    if (error.code === 'auth/user-not-found') {
+                        log('ℹ️  User not found. Try registering first.', 'info');
+                    } else if (error.code === 'auth/wrong-password') {
+                        log('ℹ️  Incorrect password.', 'info');
+                    }
+                });
+        }
+
+        // Initialize tests when page loads
+        window.addEventListener('load', function() {
+            log('🚀 Starting Firebase diagnostic tests...', 'info');
+            
+            setTimeout(() => {
+                const firebaseOK = testFirebaseConnection();
+                if (firebaseOK) {
+                    setTimeout(() => {
+                        testAuthService();
+                        testFirestoreService();
+                    }, 500);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

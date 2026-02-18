@@ -1,0 +1,79 @@
+.header1{
+    width: 400px;
+    height: 50px;
+    background-color: #237b7f;
+    border-radius: 15px;
+    justify-content: center;
+    display: flex;
+    margin-left: 37%;
+    color: #f7f9fb;
+    padding-top: 5px;
+
+ 
+}
+.summary-section {
+    max-width: 500px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.summary-section .doctor-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f7f9fb;
+    border-radius: 10px;
+}
+
+.summary-section .doctor-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.summary-section .doctor-card h3 {
+    margin: 5px 0;
+}
+
+.summary-section .doctor-card p {
+    margin: 3px 0;
+}
+
+.summary-section .rating {
+    color: gold;
+    font-weight: bold;
+}
+
+.appointment-info {
+    background-color: #e0f7fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.appointment-info h3 {
+    margin-bottom: 10px;
+}
+
+#view-location {
+    padding: 10px 20px;
+    background-color: #329ea8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+#view-location:hover {
+    background-color: #237b7f;
+    transform: translateY(-2px);
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Life Care Portal</title>
+    <link rel="stylesheet" href="doctor_dashboard.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <img class="lofoimg" src="img/logo.png" alt="Logo">
+            <h1 class="logo">Life Care Portal - Doctor Dashboard</h1>
+        </div>
+        <div class="header-right">
+            <span id="doctorName">Dr. Loading...</span>
+            <button onclick="logoutDoctor()" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <button id="addPatientBtn">Add Patient</button>
+        <button id="viewPatientsBtn">View Patients</button>
+        <button id="reAppointmentBtn">Re-Appointment</button>
+        <button id="videoCallBtn">Video Call</button>
+        <button id="exportBtn">Export CSV</button>
+        <input type="text" placeholder="Search..." id="searchInput">
+    </nav>
+
+    <!-- Summary -->
+    <div id="summary">
+        <div class="summary-card">
+            <h3>Total Patients</h3>
+            <span id="totalPatients">0</span>
+        </div>
+        <div class="summary-card">
+            <h3>Total Income</h3>
+            <span>₹<span id="totalIncome">0</span></span>
+        </div>
+        <div class="summary-card">
+            <h3>Today's Appointments</h3>
+            <span id="todayAppointments">0</span>
+        </div>
+    </div>
+
+    <!-- Patients Table -->
+    <div id="patientsTable"></div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Add Patient Modal -->
+    <div class="modal" id="addPatientModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Patient</h2>
+            <form id="addPatientForm">
+                <input type="text" id="pName" placeholder="Name" required>
+                <input type="number" id="pAge" placeholder="Age" required>
+                <select id="pGender" required>
+                    <option value="">Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+                <input type="text" id="pContact" placeholder="Contact" required>
+                <input type="date" id="pLastVisit" placeholder="Last Visit" required>
+                <input type="number" id="pIncome" placeholder="Income" required>
+                <button type="submit">Add Patient</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Re-Appointment Modal -->
+    <div class="modal" id="reAppointmentModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Re-Appointment</h2>
+            <form id="reAppointmentForm">
+                <input type="number" id="rePatientId" placeholder="Patient ID" required>
+                <input type="date" id="reDate" required>
+                <button type="submit">Re-Appoint</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Call Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Video Call</h2>
+            <div class="video-section">
+                <video id="localVideo" autoplay muted></video>
+                <video id="remoteVideo" autoplay></video>
+            </div>
+            <div class="video-controls">
+                <button id="startCall">Start Call</button>
+                <button id="endCall">End Call</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="doctor_dashboard.js"></script>
+</body>
+</html>

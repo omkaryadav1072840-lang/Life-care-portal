@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Care Portal - Dashboard Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+        
+        .dashboard-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-card {
+            background: #f8f9fa;
+            border: 3px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .patient-card {
+            border-color: #007bff;
+        }
+        
+        .patient-card:hover {
+            background: #007bff;
+            color: white;
+        }
+        
+        .doctor-card {
+            border-color: #329ea8;
+        }
+        
+        .doctor-card:hover {
+            background: #329ea8;
+            color: white;
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .card-description {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .card-features {
+            font-size: 12px;
+            text-align: left;
+            opacity: 0.7;
+        }
+        
+        .card-features li {
+            margin-bottom: 5px;
+        }
+        
+        .auth-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .auth-link {
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .auth-link:hover {
+            background: #218838;
+        }
+        
+        .login-link {
+            background: #6c757d;
+        }
+        
+        .login-link:hover {
+            background: #5a6268;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <img src="img/logo.png" alt="Life Care Portal" class="logo">
+        <h1>Life Care Portal</h1>
+        <p class="subtitle">Choose your dashboard to explore the features</p>
+        
+        <div class="dashboard-options">
+            <a href="patient_dashboard.html" class="dashboard-card patient-card">
+                <div class="card-icon">🏥</div>
+                <div class="card-title">Patient Dashboard</div>
+                <div class="card-description">Comprehensive patient portal</div>
+                <ul class="card-features">
+                    <li>✓ View personal profile & medical history</li>
+                    <li>✓ Search & book appointments with doctors</li>
+                    <li>✓ Track appointment status</li>
+                    <li>✓ Emergency contact features</li>
+                    <li>✓ Edit profile information</li>
+                </ul>
+            </a>
+            
+            <a href="doctor_dashboard.html" class="dashboard-card doctor-card">
+                <div class="card-icon">👨‍⚕️</div>
+                <div class="card-title">Doctor Dashboard</div>
+                <div class="card-description">Professional doctor management</div>
+                <ul class="card-features">
+                    <li>✓ Manage patient records</li>
+                    <li>✓ Add & edit patient information</li>
+                    <li>✓ Schedule re-appointments</li>
+                    <li>✓ Video consultation features</li>
+                    <li>✓ Export patient data to CSV</li>
+                </ul>
+            </a>
+        </div>
+        
+        <div class="auth-links">
+            <a href="index_patience_signin.html" class="auth-link">Register as Patient</a>
+            <a href="index_docter_signin.html" class="auth-link">Register as Doctor</a>
+            <a href="loginmiantab.html" class="auth-link login-link">Login</a>
+            <a href="homepre.html" class="auth-link login-link">Homepage</a>
+        </div>
+    </div>
+</body>
+</html>

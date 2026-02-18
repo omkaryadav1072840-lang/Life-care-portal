@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Doctor</title>
+    <link rel="stylesheet" href="index_find_doctor.css">
+    <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Find a Doctor</h1>
+    </header>
+
+    <section class="search-section">
+        <input type="text" id="searchName" placeholder="Search by Name">
+        <input type="text" id="searchCity" placeholder="Search by City">
+        <button onclick="filterDoctors()">Search</button>
+        <button onclick="resetSearch()">Reset</button>
+    </section>
+
+    <section id="doctor-list" class="doctor-list"></section>
+
+    <script src="index_find_doctor.js"></script>
+</body>
+</html>

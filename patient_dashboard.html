@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Life Care Portal</title>
+    <link rel="stylesheet" href="patient_dashboard.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <img class="logoimg" src="img/logo.png" alt="Logo">
+            <h1 class="logo">Life Care Portal - Patient Dashboard</h1>
+        </div>
+        <div class="header-right">
+            <span id="patientName">Loading...</span>
+            <button onclick="logoutPatient()" class="logout-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar">
+        <button id="profileBtn" class="nav-btn active">My Profile</button>
+        <button id="historyBtn" class="nav-btn">Medical History</button>
+        <button id="doctorsBtn" class="nav-btn">Find Doctors</button>
+        <button id="appointmentsBtn" class="nav-btn">My Appointments</button>
+        <button id="emergencyBtn" class="nav-btn emergency">Emergency</button>
+        <input type="text" placeholder="Search doctors..." id="searchInput">
+    </nav>
+
+    <!-- Patient Profile Section -->
+    <div id="profileSection" class="section active">
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img id="profileImage" src="img/logo.png" alt="Profile" class="profile-img">
+                    <div class="profile-info">
+                        <h2 id="profileName">Loading...</h2>
+                        <p id="profileEmail">Loading...</p>
+                        <span class="profile-badge">Patient</span>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Phone:</span>
+                        <span id="profilePhone">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Date of Birth:</span>
+                        <span id="profileDob">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Gender:</span>
+                        <span id="profileGender">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Blood Group:</span>
+                        <span id="profileBloodGroup">Loading...</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Member Since:</span>
+                        <span id="profileMemberSince">Loading...</span>
+                    </div>
+                </div>
+                <button id="editProfileBtn" class="edit-btn">Edit Profile</button>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAppointments">0</div>
+                    <div class="stat-label">Total Appointments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedVisits">0</div>
+                    <div class="stat-label">Completed Visits</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="upcomingAppointments">0</div>
+                    <div class="stat-label">Upcoming</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="favoriteDoctor">-</div>
+                    <div class="stat-label">Favorite Doctor</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical History Section -->
+    <div id="historySection" class="section">
+        <div class="section-header">
+            <h2>Medical History</h2>
+            <button id="exportHistoryBtn" class="export-btn">Export History</button>
+        </div>
+        <div class="history-container">
+            <div class="history-filters">
+                <select id="historyFilter">
+                    <option value="all">All Records</option>
+                    <option value="consultation">Consultations</option>
+                    <option value="prescription">Prescriptions</option>
+                    <option value="test">Test Results</option>
+                </select>
+                <input type="date" id="historyDateFrom" placeholder="From Date">
+                <input type="date" id="historyDateTo" placeholder="To Date">
+                <button id="filterHistoryBtn">Filter</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <!-- History items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Find Doctors Section -->
+    <div id="doctorsSection" class="section">
+        <div class="section-header">
+            <h2>Find Doctors</h2>
+            <button id="viewAllDoctorsBtn" class="view-all-btn">View All</button>
+        </div>
+        <div class="doctors-filters">
+            <select id="specializationFilter">
+                <option value="">All Specializations</option>
+                <option value="cardiology">Cardiology</option>
+                <option value="dermatology">Dermatology</option>
+                <option value="pediatrics">Pediatrics</option>
+                <option value="orthopedics">Orthopedics</option>
+                <option value="neurology">Neurology</option>
+                <option value="general">General Medicine</option>
+            </select>
+            <select id="locationFilter">
+                <option value="">All Locations</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="delhi">Delhi</option>
+                <option value="bangalore">Bangalore</option>
+                <option value="chennai">Chennai</option>
+                <option value="pune">Pune</option>
+            </select>
+            <select id="availabilityFilter">
+                <option value="">Any Time</option>
+                <option value="today">Available Today</option>
+                <option value="tomorrow">Available Tomorrow</option>
+                <option value="week">This Week</option>
+            </select>
+        </div>
+        <div id="doctorsList" class="doctors-grid">
+            <!-- Doctors will be loaded here -->
+        </div>
+    </div>
+
+    <!-- My Appointments Section -->
+    <div id="appointmentsSection" class="section">
+        <div class="section-header">
+            <h2>My Appointments</h2>
+            <button id="bookNewAppointmentBtn" class="book-btn">Book New Appointment</button>
+        </div>
+        <div class="appointments-tabs">
+            <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+            <button class="tab-btn" data-tab="past">Past</button>
+            <button class="tab-btn" data-tab="cancelled">Cancelled</button>
+        </div>
+        <div id="appointmentsList" class="appointments-list">
+            <!-- Appointments will be loaded here -->
+        </div>
+    </div>
+
+    <!-- Modals -->
+    
+    <!-- Book Appointment Modal -->
+    <div id="bookAppointmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Book Appointment</h2>
+            <form id="bookAppointmentForm">
+                <select id="selectDoctor" required>
+                    <option value="">Select Doctor</option>
+                </select>
+                <input type="date" id="appointmentDate" required>
+                <select id="appointmentTime" required>
+                    <option value="">Select Time</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                </select>
+                <textarea id="appointmentReason" placeholder="Reason for visit (optional)" rows="3"></textarea>
+                <button type="submit" class="submit-btn">Book Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit Profile</h2>
+            <form id="editProfileForm">
+                <input type="text" id="editName" placeholder="Full Name" required>
+                <input type="tel" id="editPhone" placeholder="Phone Number" required>
+                <input type="date" id="editDob" placeholder="Date of Birth" required>
+                <select id="editGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="editBloodGroup">
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                <button type="submit" class="submit-btn">Update Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Emergency Contact Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content emergency-content">
+            <span class="close">&times;</span>
+            <h2 style="color: #dc3545;">Emergency Contacts</h2>
+            <div class="emergency-contacts">
+                <div class="emergency-contact">
+                    <h3>🚑 Ambulance</h3>
+                    <a href="tel:108" class="emergency-phone">108</a>
+                    <p>24/7 Emergency Ambulance Service</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>🏥 Emergency Helpline</h3>
+                    <a href="tel:1066" class="emergency-phone">1066</a>
+                    <p>Medical Emergency Helpline</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>👨‍⚕️ Nearest Hospital</h3>
+                    <a href="tel:+919876543210" class="emergency-phone">+91 98765 43210</a>
+                    <p>Life Care Emergency Center</p>
+                </div>
+                <div class="emergency-contact">
+                    <h3>🩺 On-Call Doctor</h3>
+                    <a href="tel:+919876543211" class="emergency-phone">+91 98765 43211</a>
+                    <p>24/7 Doctor Consultation</p>
+                </div>
+            </div>
+            <button id="shareLocationBtn" class="emergency-btn">Share My Location</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <script src="patient_dashboard.js"></script>
+</body>
+</html>

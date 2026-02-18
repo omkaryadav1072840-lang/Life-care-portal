@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="appinment.css">
+</head>
+<body>
+
+    <header>
+        <h1>Book Appointment</h1>
+    </header>
+
+    <section class="appointment-section">
+        <h2 id="doctor-name">Doctor Name</h2>
+
+        <form id="appointmentForm">
+            <label for="patientName">Your Name:</label>
+            <input type="text" id="patientName" placeholder="Enter your full name" required>
+
+            <label for="appointmentDate">Select Date:</label>
+            <input type="date" id="appointmentDate" required>
+
+            <label for="appointmentTime">Select Time:</label>
+            <select id="appointmentTime" required>
+                <!-- Time slots will be populated dynamically -->
+            </select>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+    </section>
+
+    <script src="appointment.js"></script>
+</body>
+</html>
